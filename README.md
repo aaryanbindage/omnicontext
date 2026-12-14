@@ -13,6 +13,8 @@ Claude Code, Claude Desktop, ChatGPT, OpenAI Codex, Cursor, Gemini CLI and any M
 <a href="https://aaryanbindage.github.io/omnicontext/">Website</a>
 </p>
 
+<p align="center"><a href="https://glama.ai/mcp/servers/aaryanbindage/omnicontext"><img src="https://glama.ai/mcp/servers/aaryanbindage/omnicontext/badges/score.svg" alt="aaryanbindage/omnicontext MCP server" /></a></p>
+
 <p align="center">
 <a href="https://www.npmjs.com/package/@aaryanbindage/omnicontext"><img alt="npm" src="https://img.shields.io/npm/v/@aaryanbindage/omnicontext"></a>
 <a href="https://github.com/aaryanbindage/omnicontext/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/aaryanbindage/omnicontext/actions/workflows/ci.yml/badge.svg"></a>
