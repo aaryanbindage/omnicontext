@@ -39,7 +39,7 @@ Claude:                Resuming Starfall (the Godot space roguelike). Last sessi
 - **Knows your projects.** Name them once, give them nicknames, and "my game project", "the website" or "that bot" resolve to the right one in any session. Each project keeps notes, its repo, and its folder on each device.
 - **Resumes across devices.** `/omnicontext:handoff` saves a self-contained summary and next steps, plus the git branch and commit and any uncommitted or unpushed work. On another machine, `/omnicontext:resume` picks it up, opens the project's folder on that device, and tells you how to get the checkout to the same state.
 - **Inbox for quick thoughts.** Dictate on your Apple Watch, or run `omnicontext capture "…"`. The next Claude session offers to file each one as a profile fact or a project note (`/omnicontext:inbox`).
-- **Apple Watch app.** A standalone watchOS viewer that needs no iPhone. It shows open handoffs, projects and your profile, lets you mark handoffs done, and dictates captures. It talks straight to your private GitHub data repo. See [watch/](watch/).
+- **Apple Watch app.** A standalone watchOS viewer that needs no iPhone. It shows open handoffs, projects and your profile, lets you mark handoffs done, and dictates captures. It talks straight to your private GitHub data repo. See [setup](#apple-watch).
 - **Knowledge graph, Obsidian-style.** The desktop app's Graph tab draws everything in memory: you, projects, tags, devices, handoffs, facts, inbox and `[[Topics]]`. Projects link through shared tags and whenever one names another. Drag, zoom, search and filter, and click a node to see its connections. Claude can walk it with the `related` tool ("what else uses Godot?"), and the watch app can browse it too.
 - **Forgets on request.** "That's not true anymore" → `forget`.
 - **Syncs without a cloud service.** Your memory is a folder of plain Markdown and JSON files (`~/.omnicontext`) synced through a **private git repo you own**. Nothing goes to a third-party server.
@@ -146,6 +146,31 @@ omnicontext capture "try a grappling hook in level 3" --project starfall
 omnicontext export backup.json     # everything in one file; import with: omnicontext import backup.json
 omnicontext sync --github          # one-time: create a private repo and sync
 ```
+
+### Apple Watch
+
+There's no App Store build yet, so you build the app yourself and install it from Xcode. You need watchOS 10+, a Mac with Xcode 15+, and OmniContext already syncing to a **GitHub** repo (`omnicontext sync --github`, see [Sync your devices](#sync-your-devices)).
+
+1. **Create a GitHub App** for sign-in at [github.com/settings/apps/new](https://github.com/settings/apps/new). Enable **Device Flow**, turn the webhook off, and set **Contents** to **Read and write**. Once it's created, opt out of **User-to-server token expiration** under **Optional features**, install the app on only your `omnicontext-data` repo, and copy its **Client ID**.
+2. **Build and install** with your own values in `Local.xcconfig` (git-ignored):
+
+   ```bash
+   brew install xcodegen
+   git clone https://github.com/aaryanbindage/omnicontext.git
+   cd omnicontext/watch
+   cat > Local.xcconfig <<'CONF'
+   GITHUB_CLIENT_ID = Iv23li...your id...
+   DEVELOPMENT_TEAM = YOURTEAMID
+   WATCH_BUNDLE_ID = com.yourname.omnicontext.watch
+   CONF
+   xcodegen
+   open OmniContextWatch.xcodeproj
+   ```
+
+   In Xcode, pick your watch as the run destination and press Run. A free Apple ID works, but the app expires after 7 days and needs re-running from Xcode.
+3. **Sign in:** open OmniContext on the watch, tap **Sign in with GitHub**, and enter the code at [github.com/login/device](https://github.com/login/device) on any phone or computer. It reads `<you>/omnicontext-data` by default; you can change that in the watch app's Settings.
+
+Full walkthrough and screenshots: [watch/README.md](watch/README.md).
 
 ## Sync your devices
 
