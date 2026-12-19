@@ -60,7 +60,7 @@ Download from **[Releases](https://github.com/aaryanbindage/omnicontext/releases
 
 The app lets you edit your profile, projects and handoffs, set up sync, and connect Claude Code and Claude Desktop with one click. It stays in the tray and syncs in the background.
 
-> macOS builds aren't notarized yet. If macOS says the app is damaged, run `xattr -cr /Applications/OmniContext.app`.
+> macOS builds are ad-hoc signed but not notarized yet, so the first launch shows an "Apple could not verify" prompt. Open **System Settings → Privacy & Security** and click **Open Anyway** (once). If an older build says the app is damaged, run `xattr -cr /Applications/OmniContext.app`.
 
 ### Claude Code plugin
 

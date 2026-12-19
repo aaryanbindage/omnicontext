@@ -2,7 +2,7 @@
   "name": "omnicontext-desktop",
   "productName": "OmniContext",
   "version": "0.4.1",
-  "description": "OmniContext desktop app — manage the persistent, cross-device memory every Claude session shares.",
+  "description": "OmniContext desktop app \u2014 manage the persistent, cross-device memory every Claude session shares.",
   "homepage": "https://aaryanbindage.github.io/omnicontext/",
   "author": {
     "name": "aaryanbindage",
@@ -41,6 +41,7 @@
         "to": "omnicontext.mjs"
       }
     ],
+    "afterPack": "build/adhoc-sign.cjs",
     "win": {
       "target": [
         {
